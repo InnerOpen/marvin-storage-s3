@@ -163,6 +163,14 @@ lasting public URL (a presigned one would expire and break built sites). `endpoi
 `S3BackupTarget.workspace_settings` lets Marvin write one workspace's backups to that workspace's own private bucket:
 the target's settings with the access key and secret key required, built from the workspace's values only.
 
+## A system Playbook (0.5.0)
+
+The plugin gives every workspace one **system Playbook**, `s3-workspace-bucket` (needs SDK 0.16): how to set up a workspace's
+own bucket and read a failed Check connection, step by step (`references/failures.md` has each message, its cause and the fix),
+and what only a platform admin can change. It is read-only in the workspace, labelled with this plugin, manual-only (it loads
+when someone names it) and updated with this package; a workspace can switch it off or copy it to customise. It lives in
+`src/marvin_storage_s3/playbooks/` and is declared on the plugin with `playbooks=(playbook_blueprint(__package__, ..., scope="system"),)`.
+
 ## Credentials per provider
 
 Create one set of credentials **per bucket** (one for backups, another for assets), limited to that bucket.
