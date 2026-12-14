@@ -30,10 +30,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/marvin_storage_s3"]
 
-# Dev only: the SDK commit Marvin core pins (pyproject.toml there), so tests run against the contract the
+# Dev only: the SDK release Marvin core pins (pyproject.toml there), so tests run against the contract the
 # image ships. Released installs take the SDK from plugins.packages / the index.
 [tool.uv.sources]
-marvin-integration-sdk = { git = "https://github.com/InnerOpen/marvin-integration-sdk", tag = "v0.16.0" }
+marvin-integration-sdk = { git = "https://github.com/InnerOpen/marvin-integration-sdk", tag = "v0.20.0" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
