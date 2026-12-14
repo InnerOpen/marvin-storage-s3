@@ -6,6 +6,10 @@ from marvin_integration_sdk.storage.testing import BackupTargetContract, Storage
 from marvin_storage_s3 import S3BackupTarget, S3StorageProvider
 
 
+def test_declares_its_logo():
+    assert S3StorageProvider.logo == "logo.svg"
+
+
 class TestProviderConformance(StorageProviderContract):
     @pytest.fixture
     def provider(self, connection):

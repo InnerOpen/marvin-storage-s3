@@ -7,7 +7,7 @@ requires-python = ">=3.11"
 dependencies = [
     # 0.7: the storage contract (StorageProvider, BackupTarget, StoragePlugin, Setting) and its conformance kit.
     # 0.16: StoragePlugin.playbooks and playbook_blueprint(scope="system"): the plugin's system Playbook.
-    "marvin-integration-sdk>=0.16,<1",
+    "marvin-integration-sdk>=0.23,<1",
     # 1.36: request_checksum_calculation / response_checksum_validation (R2 and older MinIO need "when_required").
     "boto3>=1.36,<2",
 ]
@@ -33,7 +33,7 @@ packages = ["src/marvin_storage_s3"]
 # Dev only: the SDK release Marvin core pins (pyproject.toml there), so tests run against the contract the
 # image ships. Released installs take the SDK from plugins.packages / the index.
 [tool.uv.sources]
-marvin-integration-sdk = { git = "https://github.com/InnerOpen/marvin-integration-sdk", tag = "v0.20.0" }
+marvin-integration-sdk = { git = "https://github.com/InnerOpen/marvin-integration-sdk", tag = "v0.23.0" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
