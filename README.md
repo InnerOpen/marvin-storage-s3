@@ -21,26 +21,10 @@ MinIO and Backblaze B2**. One plugin (slug `s3`) gives Marvin two things:
 
 ## Install
 
-Marvin installs site-wide plugins at pod start from the chart's `plugins.packages` list (into every
-backend pod and every backup CronJob). List the SDK too, so pip can resolve this package's requirement;
-the chart removes that copy afterwards, so the SDK the Marvin image pins is the one that loads.
-
-```yaml
-plugins:
-  packages:
-    - https://github.com/InnerOpen/marvin-integration-sdk/archive/refs/heads/develop.tar.gz
-    - https://github.com/InnerOpen/marvin-storage-s3/archive/refs/heads/main.tar.gz
-```
-
-Requires Marvin with the storage plugin contract (`marvin-integration-sdk` 0.7+). pip puts
-`boto3`, `botocore` and their dependencies (`s3transfer`, `urllib3`, `python-dateutil`, `jmespath`,
-`six`; about 35 MB) into the plugins volume on every pod start. `PYTHONPATH` comes before the image's
-site-packages, so at runtime these copies (the newest releases pip finds) replace the image's own
-versions; Marvin core still ships `boto3` itself for now.
-
-Marvin core has a temporary built-in `s3` provider for asset storage. Once this plugin is installed it
-replaces that one (the log says `storage plugin 's3' replaces core's built-in 's3'`) and reads the same
-settings.
+This plugin is baked into the Marvin backend image (the `plugins` group in Marvin's `pyproject.toml`, pinned
+to a release tag), so there is nothing to install: set `STORAGE_PROVIDER=s3` or add an `s3` backup target.
+To change the version, move the pin in Marvin. An entry in the chart's `plugins.packages` for a package the
+image already has is dropped in favour of the image's copy.
 
 To check it loaded, open **Admin → Plugins**: `marvin-storage-s3` is listed with kind *storage*,
 providing *assets* and *backups*.
